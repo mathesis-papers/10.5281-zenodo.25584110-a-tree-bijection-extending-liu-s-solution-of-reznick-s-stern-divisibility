@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25584110-a-tree-bijection-extending-liu-s-solution-of-reznick-s-stern-divisibility/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25584110-a-tree-bijection-extending-liu-s-solution-of-reznick-s-stern-divisibility/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25584110-a-tree-bijection-extending-liu-s-solution-of-reznick-s-stern-divisibility",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25584110-a-tree-bijection-extending-liu-s-solution-of-reznick-s-stern-divisibility/",
+  "slides": [],
+  "version": 2,
+  "visualizations": [],
+  "work": "reznick-2008-dyadic-stern-divisibility"
+}

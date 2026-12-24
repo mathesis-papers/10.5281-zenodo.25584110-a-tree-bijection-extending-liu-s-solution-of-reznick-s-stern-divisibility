@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A tree bijection extending Liu's solution of Reznick's Stern divisibility conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Stern's diatomic sequence; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A tree bijection extending Liu's solution of\\Reznick's Stern divisibility conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend Liu's solution \cite[2 December 2026, Theorem~1]{L} of Reznick's
+conjecture \cite[Section~1, p.~3, after (15)]{R} by matching binary
+prefixes so that divisibility of Stern's sequence by 22 corresponds to
+divisibility by 27 at every depth.
+The matching preserves the tests on both consecutive terms and their sum.
+Among moduli from 2 through 128, agreement of the divisibility counts
+through depth 14 is equivalent to such a matching, and 14 is sharp.
+\end{abstract}
+
+\section{From counts to individual indices}
+For $n\ge0$ we use Stern's recursion \cite{S} in the form given in \cite[p.~2, (2)]{R}
+\[
+s(0)=0,\quad s(1)=1,\quad s(2n)=s(n),\quad s(2n+1)=s(n)+s(n+1).
+\]
+Put $T(N;d,0)=\#\{0\le n<N:d\mid s(n)\}$ as in \cite[p.~3, (11)]{R}.
+Immediately after (15) on that page Reznick writes
+\begin{quote}
+\textquotedblleft we conjecture that $T(2^r;22,0)=T(2^r;27,0)$.
+(The latter is true for $r\le19$.)\textquotedblright
+\end{quote}
+Liu \cite[Theorems~1 and 2, pp.~1--3]{L} proves the equality by a common
+recurrence of order 13 and gives recurrences for the identities in
+Reznick's (15). These compare 4 with 5 and 6 with 9 and 11.
+Reznick sketches the recurrence approach for those cases on
+p.~15 of \cite{R}. We ask whether the indices can be paired consistently
+as each binary digit is appended.
+
+\begin{theorem}\label{main}
+Let $d,e$ be integers both belonging to one of the sets $\{22,27\}$, $\{4,5\}$ or $\{6,9,11\}$.
+For Stern's diatomic sequence $s$ starting with $0,1$, there is a
+length- and prefix-preserving bijection $F$ of all finite binary words
+with the following property. Write $n$ and $m$ for the binary values of
+$w$ and $F(w)$, allowing leading zeros and giving the empty word value zero.
+For every $w$ and each of the three functions
+\[
+ f(k)=s(k),\qquad f(k)=s(k+1),\qquad f(k)=s(k)+s(k+1),
+\]
+we have $d\mid f(n)$ if and only if $e\mid f(m)$.
+\end{theorem}
+
+At length $r$ the words represent $0,\ldots,2^r-1$ exactly once.
+Thus the first test recovers Liu's two theorems, including $r=0$.
+For example, below $256$ the
+positive indices for 22 are $141,177,207,243$ and those for 27 are
+$155,167,217,229$. A single tree map pairs the two lists and continues
+to work inside every matched pair of subtrees.
+
+\newpage
+\section{Matching children}
+\setlength{\intextsep}{7pt}
+\setlength{\abovecaptionskip}{4pt}
+In Reznick's graph \cite[Lemmas~12 and 13, pp.~9--10]{R}, a pair
+$(a,b)=(s(n),s(n+1))\bmod d$ starts at $(0,1)$ for $n=0$.
+Appending 0 or 1 sends it to $L(a,b)=(a,a+b)$ or $R(a,b)=(a+b,b)$.
+Both maps preserve $\gcd(a,b,d)=1$ by subtraction. We call such pairs primitive.
+Multiplication by a unit commutes with both maps and preserves all three
+zero tests. Liu's \href{https://github.com/wray-lee/oeis-conjectures-lean/blob/0111e7647d7e5ac4238cd44ea390f9340d38be47/scripts/jis-08-4-1/orbits.py#L3-L23}{\texttt{orbits.py}, lines 3--23}
+groups primitive pairs this way for 22 and 27.
+Each row groups orbits with identical unordered child labels across moduli.
+
+\begin{table}[ht]
+\centering\small\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Label & Modulo 22 & Modulo 27 & Children\\
+\midrule
+0 & $(0,1)$ & $(0,1)$ & $(0,2)$\\
+1 & $(1,0)$ & $(1,0)$ & $(1,2)$\\
+2 & $(1,1)$ & $(1,1)$ & $(3,3)$\\
+3 & $(1,2),(2,1)$ & $(1,2),(1,14)$ & $(4,4)$\\
+4 & $(1,3),(1,8),(1,15),(2,3)$ & $(1,3),(1,15),(3,1),(3,2)$ & $(5,6)$\\
+5 & $(1,4),(1,18),(2,5),(2,17)$ & $(1,6),(1,21),(3,4),(3,5)$ & $(6,8)$\\
+6 & $(1,5),(1,9),(1,16),(2,7)$ & $(1,4),(1,7),(1,16),(1,22)$ & $(7,9)$\\
+7 & $(1,6),(1,13),(1,17),(2,15)$ & $(1,5),(1,11),(1,20),(1,23)$ & $(5,8)$\\
+8 & $(1,7),(1,14),(1,19),(2,19)$ & $(1,12),(1,24),(3,7),(3,8)$ & $(4,12)$\\
+9 & $(1,10),(2,9)$ & $(1,8),(1,17)$ & $(10,10)$\\
+10 & $(1,11),(2,11),(11,1),(11,2)$ & $(1,9),(1,18),(9,1),(9,2)$ & $(10,11)$\\
+11 & $(1,12),(2,13)$ & $(1,10),(1,19)$ & $(7,7)$\\
+12 & $(1,20),(2,21)$ & $(1,13),(1,25)$ & $(3,13)$\\
+13 & $(1,21)$ & $(1,26)$ & $(0,1)$\\
+\bottomrule
+\end{tabular}
+\caption{Orbit representatives for 22 and 27.}\label{large}
+\end{table}
+
+\begin{table}[ht]
+\centering\small\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Label & Modulo 4 & Modulo 5 & Children\\
+\midrule
+0 & $(0,1)$ & $(0,1)$ & $(0,2)$\\
+1 & $(1,0)$ & $(1,0)$ & $(1,2)$\\
+2 & $(1,1)$ & $(1,1)$ & $(3,3)$\\
+3 & $(1,2),(2,1)$ & $(1,2),(1,3)$ & $(3,4)$\\
+4 & $(1,3)$ & $(1,4)$ & $(0,1)$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clllc@{}}
+\toprule
+Label & Modulo 6 & Modulo 9 & Modulo 11 & Children\\
+\midrule
+0 & $(0,1)$ & $(0,1)$ & $(0,1)$ & $(0,2)$\\
+1 & $(1,0)$ & $(1,0)$ & $(1,0)$ & $(1,2)$\\
+2 & $(1,1)$ & $(1,1)$ & $(1,1)$ & $(3,3)$\\
+3 & $(1,2),(2,1)$ & $(1,2),(1,5)$ & $(1,2),(1,6)$ & $(4,4)$\\
+4 & $(1,3),(2,3),(3,1),(3,2)$ & $(1,3),(1,6),(3,1),(3,2)$ & $(1,3),(1,4),(1,7),(1,8)$ & $(4,5)$\\
+5 & $(1,4),(2,5)$ & $(1,4),(1,7)$ & $(1,5),(1,9)$ & $(3,6)$\\
+6 & $(1,5)$ & $(1,8)$ & $(1,10)$ & $(0,1)$\\
+\bottomrule
+\end{tabular}
+\caption{Orbit representatives for the companion identities. Each block uses its own labels.}\label{small}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Expand each representative $(a,b)$ to $(ua,ub)\bmod d$ for all units $u$.
+In each modulus column this lists every primitive pair once.
+The tests $a=0$, $b=0$ and $a+b=0$ pick out rows 0, 1 and the last row,
+respectively. Looking up $L$ and $R$ in the expanded column and sorting
+their labels gives the last column. These finite checks are reproduced by
+\texttt{verify.py}. For instance, at $(1,3)$ in Table~\ref{large} the left
+child $(1,4)$ has labels 5 and 6. The right child $(4,3)$ has labels 6 and 5,
+since multiplying by 17 modulo 22 gives $(2,7)$ and by 7 modulo 27 gives
+$(1,21)$.
+
+Match the empty words, both in row 0. At matched words of equal label,
+order the two children on each side by label, breaking ties by bit.
+Pair first with first and second with second. The child columns give
+equal labels again. Each parent match extends to a bijection of its
+children, so induction gives a bijection on every level preserving
+prefixes. The three distinguished rows give the conclusion.
+\end{proof}
+\newpage
+\section{Two sharp cutoffs}
+\begin{corollary}\label{local}
+For $d\in\{22,27\}$ take any root $(a,b)$ modulo $d$ with
+$\gcd(a,b,d)=1$. Mark a vertex exactly when its first coordinate is zero.
+Build the tree by iterating
+$(a,b)\mapsto(a,a+b),(a+b,b)$ modulo $d$.
+Two such trees, possibly for different moduli, admit a root-preserving
+isomorphism respecting marks and allowing child swaps if and only if
+their numbers of marked vertices agree at depths $0,\ldots,8$.
+Depth 8 cannot be reduced.
+\end{corollary}
+\begin{proof}
+Isomorphisms preserve the counts. To see the converse, start with
+$c_0(i)={\bf1}_{i=0}$ on the rows of Table~\ref{large}. For a row $i$
+with children $(j,k)$ put $c_{t+1}(i)=c_t(j)+c_t(k)$, counting each
+child even in a tie. By induction $c_t(i)$ counts marked descendants
+at depth $t$. The numbers of distinct vectors $(c_0,\ldots,c_t)$ for
+$t=0,\ldots,8$ from these fourteen rows are
+\[
+ 2,\ 3,\ 4,\ 5,\ 6,\ 9,\ 10,\ 13,\ 14.
+\]
+Thus agreement through depth 8 gives equal labels, and the matching in
+Theorem~\ref{main} works from any two such roots. Rows 2 and 9 agree
+through depth 7 and give 8 and 12 at depth~8.
+\end{proof}
+
+Reznick \cite[p.~3, after (15)]{R} states that the listed equalities
+exhaust the possibilities through modulus 128. Liu \cite[Section~5]{L}
+reports a computation through modulus 100 and depth 60.
+The next test determines exactly how far to count in Reznick's range.
+
+\begin{corollary}\label{global}
+For integers $2\le d<e\le128$ and $q\in\{d,e\}$, let $C_q(r)$ count $0\le n<2^r$ with
+$q\mid s(n)$ in Stern's diatomic sequence $s$ starting with $0,1$.
+Then $C_d(r)=C_e(r)$ for all integers $r\ge0$ if and only if the
+counts agree for $0\le r\le14$, or equivalently if $d,e$ both lie
+in one of $\{4,5\},\{6,9,11\},\{22,27\}$. The cutoff 14 is best possible.
+\end{corollary}
+\begin{proof}
+Generate $s(n)$ in increasing order for $0\le n<2^{14}$ by the recursion
+on page~1. For each $q=2,\ldots,128$ group equal vectors
+$(\sum_{0\le n<2^r}{\bf1}_{q\mid s(n)})_{r=0}^{13}$.
+Besides the three stated groups, the only nonsingleton groups are
+$(90,120)$, $(93,98)$ and $(94,121)$. Their depth-14 counts are
+$(53,49)$, $(113,121)$ and $(129,141)$, respectively, by the same
+finite computation in \texttt{verify.py}. This proves necessity and
+sharpness. Theorem~\ref{main} gives sufficiency.
+\end{proof}
+
+\paragraph{Proofs and data.}
+\small The Lean declaration \href{https://github.com/the-omega-institute/trureturing/blob/45d283379d65d62ca324976c21714af047c861f5/D5/S3/PrimeForms/SternBrocot/ReznickSternDivisibility.lean}{\texttt{ReznickSternDivisibility.result}}
+proves the equality for 22 and 27 at every depth by a recurrence of order 13. It uses
+\href{https://github.com/the-omega-institute/trureturing/blob/45d283379d65d62ca324976c21714af047c861f5/D5/S3/PrimeForms/SternBrocot/AdamsonSternFareyInverse.lean}{\texttt{AdamsonSternFareyInverse.stern}}
+for the sequence.
+Liu's Lean declarations
+\href{https://github.com/wray-lee/oeis-conjectures-lean/blob/0111e7647d7e5ac4238cd44ea390f9340d38be47/Proofs/JIS_08_4_1.lean#L1108}{\texttt{JIS0841.conjecture}}
+and \href{https://github.com/wray-lee/oeis-conjectures-lean/blob/0111e7647d7e5ac4238cd44ea390f9340d38be47/Proofs/JIS_08_4_1_Companion.lean#L523-L528}{\texttt{four\_five}, \texttt{six\_nine}, \texttt{nine\_eleven}}
+prove the same count identity and the equalities for the indicated pairs.
+The tree matching and the two sharp cutoffs have written proofs with
+finite checks in the accompanying source archive.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{L} Yufeng Liu, \emph{Proof of a conjecture of Reznick on Stern's diatomic sequence modulo 22 and 27},
+Zenodo, 2 December 2026,
+\href{https://doi.org/10.5281/zenodo.24729083}{v1} and
+\href{https://doi.org/10.5281/zenodo.24734338}{v2} (cited version).
+\bibitem{R} Bruce Reznick, \emph{Regularity Properties of the Stern Enumeration of the Rationals},
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL11/Reznick/reznick4.pdf}{Journal of Integer Sequences \textbf{11} (2008), Article 08.4.1}.
+\bibitem{S} M. A. Stern, \emph{Ueber eine zahlentheoretische Funktion.}
+\href{https://doi.org/10.1515/crll.1858.55.193}{J. Reine Angew. Math. \textbf{55} (1858), 193--220}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

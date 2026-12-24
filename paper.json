@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 62008,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "8638cd27be6565bd01a627d147479b4eb28d1c3bde8821a9b9651dce844ab3a6",
+      "sha256": "8638cd27be6565bd01a627d147479b4eb28d1c3bde8821a9b9651dce844ab3a6"
+    },
+    "source": {
+      "bytes": 7410,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "a404830f04ae01726f9be0d5b5060fe9e33d4e725d16896362047889fefc17a3",
+      "sha256": "a404830f04ae01726f9be0d5b5060fe9e33d4e725d16896362047889fefc17a3"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We extend Liu's solution (2 December 2026, Theorem 1, doi:10.5281/zenodo.24734338) of Reznick's conjecture (Journal of Integer Sequences 11, Article 08.4.1, Section 1, p. 3, after (15)) by matching binary prefixes so that divisibility of Stern's sequence by 22 corresponds to divisibility by 27 at every depth. The matching preserves the tests on both consecutive terms and their sum. Among moduli from 2 through 128, agreement of the divisibility counts through depth 14 is equivalent to such a matching, and 14 is sharp.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "45d283379d65d62ca324976c21714af047c861f5",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/45d283379d65d62ca324976c21714af047c861f5/D5/S3/PrimeForms/SternBrocot/ReznickSternDivisibility.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 62008,
+      "sha256": "8638cd27be6565bd01a627d147479b4eb28d1c3bde8821a9b9651dce844ab3a6",
+      "url": "/api/v1/collected-papers/reznick-2008-dyadic-stern-divisibility/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-23T23:37:12.372697934Z",
+    "record": "reznick-2008-dyadic-stern-divisibility",
+    "repository_name": "10.5281-zenodo.25584110-a-tree-bijection-extending-liu-s-solution-of-reznick-s-stern-divisibility",
+    "source": {
+      "bytes": 7410,
+      "sha256": "a404830f04ae01726f9be0d5b5060fe9e33d4e725d16896362047889fefc17a3",
+      "url": "/api/v1/collected-papers/reznick-2008-dyadic-stern-divisibility/files/source?version=2"
+    },
+    "title": "A tree bijection extending Liu's solution of Reznick's Stern divisibility conjecture",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-23T23:37:12.372697934Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "reznick-2008-dyadic-stern-divisibility"
+  }
+}

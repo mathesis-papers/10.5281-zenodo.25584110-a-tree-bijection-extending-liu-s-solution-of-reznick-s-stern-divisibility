@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:reznick-2008-dyadic-stern-divisibility:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "45d283379d65d62ca324976c21714af047c861f5",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/45d283379d65d62ca324976c21714af047c861f5/D5/S3/PrimeForms/SternBrocot/ReznickSternDivisibility.lean"
+      },
+      "lineage": "collected:reznick-2008-dyadic-stern-divisibility:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "reznick-2008-dyadic-stern-divisibility",
+      "scope": "in_scope",
+      "statement": "Let $d,e$ be integers both belonging to one of the sets $\\{22,27\\}$, $\\{4,5\\}$ or $\\{6,9,11\\}$.\nFor Stern's diatomic sequence $s$ starting with $0,1$, there is a\nlength- and prefix-preserving bijection $F$ of all finite binary words\nwith the following property. Write $n$ and $m$ for the binary values of\n$w$ and $F(w)$, allowing leading zeros and giving the empty word value zero.\nFor every $w$ and each of the three functions\n\\[\n f(k)=s(k),\\qquad f(k)=s(k+1),\\qquad f(k)=s(k)+s(k+1),\n\\]\nwe have $d\\mid f(n)$ if and only if $e\\mid f(m)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A tree bijection extending Liu's solution of Reznick's Stern divisibility conjecture",
+      "toolchain": null,
+      "version": 2,
+      "work": "reznick-2008-dyadic-stern-divisibility"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:reznick-2008-dyadic-stern-divisibility:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "45d283379d65d62ca324976c21714af047c861f5",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/45d283379d65d62ca324976c21714af047c861f5/D5/S3/PrimeForms/SternBrocot/ReznickSternDivisibility.lean"
+      },
+      "lineage": "collected:reznick-2008-dyadic-stern-divisibility:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "reznick-2008-dyadic-stern-divisibility",
+      "scope": "in_scope",
+      "statement": "For $d\\in\\{22,27\\}$ take any root $(a,b)$ modulo $d$ with\n$\\gcd(a,b,d)=1$. Mark a vertex exactly when its first coordinate is zero.\nBuild the tree by iterating\n$(a,b)\\mapsto(a,a+b),(a+b,b)$ modulo $d$.\nTwo such trees, possibly for different moduli, admit a root-preserving\nisomorphism respecting marks and allowing child swaps if and only if\ntheir numbers of marked vertices agree at depths $0,\\ldots,8$.\nDepth 8 cannot be reduced.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A tree bijection extending Liu's solution of Reznick's Stern divisibility conjecture",
+      "toolchain": null,
+      "version": 2,
+      "work": "reznick-2008-dyadic-stern-divisibility"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:reznick-2008-dyadic-stern-divisibility:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "45d283379d65d62ca324976c21714af047c861f5",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/45d283379d65d62ca324976c21714af047c861f5/D5/S3/PrimeForms/SternBrocot/ReznickSternDivisibility.lean"
+      },
+      "lineage": "collected:reznick-2008-dyadic-stern-divisibility:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "reznick-2008-dyadic-stern-divisibility",
+      "scope": "in_scope",
+      "statement": "For integers $2\\le d<e\\le128$ and $q\\in\\{d,e\\}$, let $C_q(r)$ count $0\\le n<2^r$ with\n$q\\mid s(n)$ in Stern's diatomic sequence $s$ starting with $0,1$.\nThen $C_d(r)=C_e(r)$ for all integers $r\\ge0$ if and only if the\ncounts agree for $0\\le r\\le14$, or equivalently if $d,e$ both lie\nin one of $\\{4,5\\},\\{6,9,11\\},\\{22,27\\}$. The cutoff 14 is best possible.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A tree bijection extending Liu's solution of Reznick's Stern divisibility conjecture",
+      "toolchain": null,
+      "version": 2,
+      "work": "reznick-2008-dyadic-stern-divisibility"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "A tree bijection extending Liu's solution of Reznick's Stern divisibility conjecture"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-23"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/reznick-2008-dyadic-stern-divisibility?version=2"
+license: "CC-BY-4.0"
